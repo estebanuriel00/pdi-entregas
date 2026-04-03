@@ -1,0 +1,88 @@
+<?php
+
+function sumarRecursos(int $a, int $b): int {
+    return $a + $b;
+}
+
+function tieneMasRecursos(int $a, int $b): bool {
+   if($a > $b){
+		return true;
+
+	}else{
+		return false;
+	}
+}
+
+function lineaMayor(int $a, int $b): int{
+	if($a > $b){
+		return $a;
+	}else{
+		return $b;
+	}
+}
+
+function existeLineaConRecursos(array $lineasDeProduccion, int $cantidad): bool {
+    $i = 0;
+	while($i < count($lineasDeProduccion)){
+	if($lineasDeProduccion[$i] == $cantidad){
+		return true;
+	}
+	$i++;
+	}
+	return false;
+}
+
+function lineaMaxima(array $lineasDeProduccion): int {
+    $max = $lineasDeProduccion[0];
+
+    for($i = 1; $i < count($lineasDeProduccion); $i++) {
+        $max = lineaMayor($max, $lineasDeProduccion[$i]); 
+    }
+    return $max;
+}
+
+function totalDeRecursos(array $lineasDeProduccion): int {
+    $total=0;
+	for($i=0; $i<count($lineasDeProduccion); $i++){
+		$total= sumarRecursos($total,$lineasDeProduccion[$i]);
+	}
+	return $total;
+}
+
+function produccionEnParalelo(int $cantidad, int $lineasDeProduccion): int {
+    $total = 0;
+	for($i = 0; $i < $lineasDeProduccion; $i++){
+		$total = sumarRecursos($total,$cantidad);
+	}
+	return $total;
+}
+
+function produccionReplicada(int $base, int $nivel): int {
+    $resultado=1;
+	for($i = 0; $i < $nivel; $i++){
+		$resultado = produccionEnParalelo($resultado, $base);
+	}
+	return $resultado;
+}
+
+function lineasEnCrecimiento(array $lineasDeProduccion): array {
+    $resultado = [];
+	$resultado[] = $lineasDeProduccion[0];
+	for($i = 1; $i < count($lineasDeProduccion); $i++){
+		if($lineasDeProduccion[$i] > $lineasDeProduccion[$i-1]){
+			$resultado[] = $lineasDeProduccion[$i];
+		}
+	}
+	return $resultado;
+}
+ 
+echo sumarRecursos(2,3);echo "<br>";
+echo tieneMasRecursos(2,6);echo "<br>";
+echo lineaMayor(10,6);echo "<br>";
+echo existeLineaConRecursos([10,6,9], 6);echo "<br>";
+echo lineaMaxima([10,6,9,-9,100,88]);echo "<br>";
+echo totalDeRecursos([1,2,3,4]);echo "<br>";
+echo produccionEnParalelo(2,3);echo "<br>";
+echo produccionReplicada(2,3);echo "<br>";
+print_r (lineasEnCrecimiento([1,2,3,4,5,6,8,3,10]));echo "<br>";
+?>
